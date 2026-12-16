@@ -92,8 +92,8 @@ jobs:
         run: |
           $version = "${{ steps.version.outputs.version }}"
           $tag = "${{ steps.version.outputs.tag }}"
-          $notes = "release/$version/RELEASE-NOTES-FA.md"
-          if (-not (Test-Path $notes)) { $notes = "release/$version/RELEASE-NOTES.md" }
+          $notes = "release/v$version/RELEASE-NOTES-FA.md"
+          if (-not (Test-Path $notes)) { $notes = "release/v$version/RELEASE-NOTES-EN.md" }
           if (-not (Test-Path $notes)) { $notes = "CHANGELOG.md" }
           $files = Get-ChildItem dist -File | ForEach-Object { $_.FullName }
           gh release create $tag --title "گاه‌نما $version" --notes-file $notes @files
