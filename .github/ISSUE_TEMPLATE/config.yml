@@ -1,10 +1,10 @@
 blank_issues_enabled: false
 contact_links:
   - name: گزارش آسیب‌پذیری امنیتی
-    url: https://quqnoos.ir
-    about: مشکلات امنیتی را عمومی منتشر نکنید؛ مسیر SECURITY.md را ببینید.
+    url: https://github.com/Mohammadsheikhi1992/GahNama/security/policy
+    about: مشکلات امنیتی را عمومی منتشر نکنید؛ از دکمهٔ Report a vulnerability استفاده کنید.
   - name: راهنمای نصب و رفع اشکال
-    url: https://quqnoos.ir
+    url: https://github.com/Mohammadsheikhi1992/GahNama/blob/main/docs/INSTALL-FA.md
     about: پیش از ارسال Issue، سند docs/INSTALL-FA.md و SUPPORT.md را بررسی کنید.
   - name: وب‌سایت رسمی
     url: https://quqnoos.ir

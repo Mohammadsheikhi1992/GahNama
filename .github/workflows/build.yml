@@ -17,10 +17,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup .NET 8
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 8.0.x
 
@@ -30,13 +30,20 @@ jobs:
       - name: Build
         run: dotnet build GahNama.sln -c Release --no-restore
 
+      - name: Smoke test
+        shell: pwsh
+        run: |
+          $exe = "src\GahNama.Modern\bin\Release\net8.0-windows\win-x64\GahNama.exe"
+          & $exe --smoke-test
+          if ($LASTEXITCODE -ne 0) { throw "Smoke test failed with exit code $LASTEXITCODE" }
+
       - name: Publish portable build (framework-dependent)
         run: >
           dotnet publish src/GahNama.Modern -c Release -r win-x64 --self-contained false
           -p:PublishDir="${{ github.workspace }}/artifacts/lite"
 
       - name: Upload build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: GahNama-lite-win-x64
           path: artifacts/lite/**

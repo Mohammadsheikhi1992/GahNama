@@ -2,7 +2,7 @@
   <img src="media/banner.png" alt="GahNama — Persian calendar, prayer times and official Iranian radio" width="100%">
 </div>
 
-<h1 align="center">GahNama <sub><sup>گاه‌نما</sup></sup></sub></h1>
+<h1 align="center">GahNama <sub><sup>گاه‌نما</sup></sub></h1>
 
 <p align="center">
   <strong>Iran's calendar, always in sight</strong><br>
@@ -102,7 +102,7 @@ release/              Release notes and checksums per version
 
 | Component | License |
 |:--|:--|
-| [NAudio](https://github.com/naudio/NAudio) 2.2.1 | MIT |
+| [NAudio](https://github.com/naudio/NAudio) 2.4.0 | MIT |
 | [Vazirmatn](https://github.com/rastikerdar/vazirmatn) font | SIL OFL 1.1 |
 | [Iran City Coordinates](https://github.com/arnpacc/iran-city-coordinates) | MIT |
 

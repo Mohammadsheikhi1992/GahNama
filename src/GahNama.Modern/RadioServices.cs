@@ -296,9 +296,8 @@ internal sealed class RadioPlayerService : IDisposable
                         continue;
                     }
 
-                    buffer ??= new BufferedWaveProvider(decodedFormat)
+                    buffer ??= new BufferedWaveProvider(decodedFormat, TimeSpan.FromSeconds(60))
                     {
-                        BufferDuration = TimeSpan.FromSeconds(60),
                         DiscardOnBufferOverflow = true,
                         ReadFully = true
                     };

@@ -200,7 +200,7 @@ GahNama/
 | مورد | جزئیات |
 |:--|:--|
 | زبان و فریم‌ورک | C# 12، WPF، .NET 8 |
-| پخش صدا | [NAudio](https://github.com/naudio/NAudio) 2.2.1 (MIT) |
+| پخش صدا | [NAudio](https://github.com/naudio/NAudio) 2.4.0 (MIT) |
 | فونت | [Vazirmatn](https://github.com/rastikerdar/vazirmatn) (SIL OFL 1.1) |
 | مختصات شهرها | [Iran City Coordinates](https://github.com/arnpacc/iran-city-coordinates) (MIT) |
 | اوقات شرعی | محاسبهٔ نجومی آفلاین بر پایهٔ روش مؤسسهٔ ژئوفیزیک دانشگاه تهران (فجر ۱۷٫۷°، مغرب ۴٫۵°) |
