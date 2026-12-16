@@ -34,8 +34,8 @@ jobs:
         shell: pwsh
         run: |
           $exe = "src\GahNama.Modern\bin\Release\net8.0-windows\win-x64\GahNama.exe"
-          & $exe --smoke-test
-          if ($LASTEXITCODE -ne 0) { throw "Smoke test failed with exit code $LASTEXITCODE" }
+          $p = Start-Process -FilePath $exe -ArgumentList "--smoke-test" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Smoke test failed with exit code $($p.ExitCode)" }
 
       - name: Publish portable build (framework-dependent)
         run: >

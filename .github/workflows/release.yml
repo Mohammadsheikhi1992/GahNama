@@ -48,8 +48,9 @@ jobs:
       - name: Smoke test published build
         shell: pwsh
         run: |
-          & "${{ github.workspace }}\artifacts\lite\GahNama.exe" --smoke-test
-          if ($LASTEXITCODE -ne 0) { throw "Smoke test failed with exit code $LASTEXITCODE" }
+          $exe = "${{ github.workspace }}\artifacts\lite\GahNama.exe"
+          $p = Start-Process -FilePath $exe -ArgumentList "--smoke-test" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Smoke test failed with exit code $($p.ExitCode)" }
 
       - name: Publish full (self-contained)
         run: >
