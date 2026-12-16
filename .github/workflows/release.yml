@@ -58,7 +58,6 @@ jobs:
 
       - name: Publish installers (Inno Setup)
         shell: pwsh
-        continue-on-error: true
         run: |
           choco install innosetup --no-progress -y
           $iscc = Get-ChildItem "C:\Program Files (x86)\Inno Setup*\ISCC.exe" | Select-Object -First 1

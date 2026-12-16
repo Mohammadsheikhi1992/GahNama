@@ -12,7 +12,7 @@
   #define MyAppOutputBaseFilename "GahNama-Setup-" + MyAppVersion
 #endif
 #ifndef MyAppSelfContained
-  #define MyAppSelfContained 0
+  #define MyAppSelfContained "0"
 #endif
 
 [Setup]
@@ -60,10 +60,10 @@ ArchitecturesAllowed=x64compatible
 Name: "farsi"; MessagesFile: "Farsi.isl"
 
 [Messages]
-#if MyAppSelfContained == 1
-farsi.WelcomeLabel2=گاه‌نما ۳.۱۰.۰؛ نسخه کامل با مرکز اطلاعات داخلی، اوقات شرعی محلی و رادیوی استان‌محور پایدار برای ویندوز ۱۰ و ۱۱ نسخه ۶۴ بیتی.%n%nرادیو به اینترنت نیاز دارد؛ سایر امکانات آفلاین هستند و نیازی به نصب جداگانه .NET نیست.%n%nمالک و سازنده: محمد شیخی%nبرند و تیم توسعه: ققنوس%nوب‌سایت رسمی: quqnoos.ir%nپشتیبانی: 09359006837
+#if MyAppSelfContained == "1"
+farsi.WelcomeLabel2=گاه‌نما {#MyAppVersion}؛ نسخه کامل با مرکز اطلاعات داخلی، اوقات شرعی محلی و رادیوی استان‌محور پایدار برای ویندوز ۱۰ و ۱۱ نسخه ۶۴ بیتی.%n%nرادیو به اینترنت نیاز دارد؛ سایر امکانات آفلاین هستند و نیازی به نصب جداگانه .NET نیست.%n%nمالک و سازنده: محمد شیخی%nبرند و تیم توسعه: ققنوس%nوب‌سایت رسمی: quqnoos.ir%nپشتیبانی: 09359006837
 #else
-farsi.WelcomeLabel2=گاه‌نما ۳.۱۰.۰؛ ویجت سبک با مرکز اطلاعات داخلی، اوقات شرعی محلی و رادیوی استان‌محور پایدار.%n%nنسخه سبک؛ نیازمند Microsoft .NET Desktop Runtime 8 نسخه ۶۴ بیتی؛ رادیو نیازمند اینترنت%n%nمالک و سازنده: محمد شیخی%nبرند و تیم توسعه: ققنوس%nوب‌سایت رسمی: quqnoos.ir%nپشتیبانی: 09359006837
+farsi.WelcomeLabel2=گاه‌نما {#MyAppVersion}؛ ویجت سبک با مرکز اطلاعات داخلی، اوقات شرعی محلی و رادیوی استان‌محور پایدار.%n%nنسخه سبک؛ نیازمند Microsoft .NET Desktop Runtime 8 نسخه ۶۴ بیتی؛ رادیو نیازمند اینترنت%n%nمالک و سازنده: محمد شیخی%nبرند و تیم توسعه: ققنوس%nوب‌سایت رسمی: quqnoos.ir%nپشتیبانی: 09359006837
 #endif
 farsi.BeveledLabel=محمد شیخی • تیم ققنوس • quqnoos.ir • 09359006837
 

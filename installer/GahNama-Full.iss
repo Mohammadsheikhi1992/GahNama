@@ -8,7 +8,7 @@
   #define MyAppOutputBaseFilename "GahNama-Setup-Full-" + MyAppVersion
 #endif
 #ifndef MyAppSelfContained
-  #define MyAppSelfContained 1
+  #define MyAppSelfContained "1"
 #endif
 
 #include "GahNama.iss"
