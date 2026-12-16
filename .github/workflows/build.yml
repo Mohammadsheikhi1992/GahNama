@@ -36,7 +36,7 @@ jobs:
           -p:PublishDir="${{ github.workspace }}/artifacts/lite"
 
       - name: Upload build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: GahNama-lite-win-x64
           path: artifacts/lite/**
