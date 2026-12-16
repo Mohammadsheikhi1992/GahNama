@@ -94,7 +94,7 @@ Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: 
 Filename: "{app}\{#MyAppExeName}"; Description: "اجرای گاه‌نما"; WorkingDir: "{app}"; Flags: nowait postinstall skipifsilent
 
 [Code]
-#if MyAppSelfContained == 0
+#if MyAppSelfContained == "0"
 function HasDesktopRuntime8: Boolean;
 var
   FindRec: TFindRec;
