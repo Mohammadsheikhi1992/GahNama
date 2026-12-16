@@ -108,6 +108,10 @@ release/              Release notes and checksums per version
 
 See [THIRD-PARTY-NOTICES.md](src/GahNama.Modern/THIRD-PARTY-NOTICES.md).
 
+## Contributing
+
+Bug reports, feature ideas and pull requests are welcome. For larger changes, please open an issue first so we can agree on the approach. See [CONTRIBUTING.md](CONTRIBUTING.md) and use [Discussions](../../discussions) for questions.
+
 ## License
 
 Source code is released under the **MIT License** — see [LICENSE](LICENSE). The “GahNama” and “Quqnoos” names and marks belong to their owners; the license does not grant attribution of modified builds to the official team.
