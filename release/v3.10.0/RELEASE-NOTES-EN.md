@@ -1,6 +1,6 @@
 # GahNama 3.10.0
 
-**Released:** 9 November 2026
+**Released:** 16 December 2026
 
 ## What's new
 
