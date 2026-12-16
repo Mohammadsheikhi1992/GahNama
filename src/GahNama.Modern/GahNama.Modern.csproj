@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>GahNama</AssemblyName>
+    <RootNamespace>GahNama.Modern</RootNamespace>
+    <ApplicationIcon>Assets\GahNama.ico</ApplicationIcon>
+    <Version>3.10.0</Version>
+    <Company>Quqnoos Team</Company>
+    <Authors>Mohammad Sheikhi</Authors>
+    <Product>GahNama</Product>
+    <Description>گاه‌نما؛ تقویم شمسی، اوقات شرعی و رادیوی رسمی ایران، ساخته محمد شیخی و تیم ققنوس</Description>
+    <Copyright>Copyright © 2026 Mohammad Sheikhi - Quqnoos Team</Copyright>
+    <PublishSingleFile>false</PublishSingleFile>
+    <SelfContained>false</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio.Core" Version="2.2.1" />
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+    <PackageReference Include="NAudio.WinMM" Version="2.2.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Remove="MainWindow.xaml" />
+    <Compile Remove="MainWindow.xaml.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\GahNama.ico" />
+    <Resource Include="Assets\Fonts\Vazirmatn-Regular.ttf" />
+    <Resource Include="Assets\Fonts\Vazirmatn-SemiBold.ttf" />
+    <Content Include="..\..\assets\Holidays.json" Link="Holidays.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\assets\ImportantDates.json" Link="ImportantDates.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\assets\ImamAliWisdom.json" Link="ImamAliWisdom.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\assets\IranCities.json" Link="IranCities.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\assets\IranRadioStations.json" Link="IranRadioStations.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\assets\IranCities-LICENSE.txt" Link="IranCities-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="NAudio-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\README.md" Link="README-FA.md" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\CHANGELOG.md" Link="CHANGELOG.md" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\CONTRIBUTING.md" Link="CONTRIBUTING.md" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\docs\*.md" Link="Docs\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

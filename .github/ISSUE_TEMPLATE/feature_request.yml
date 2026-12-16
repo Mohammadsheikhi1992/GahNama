@@ -1,0 +1,46 @@
+name: پیشنهاد ویژگی
+description: ایده یا درخواست قابلیت جدید برای گاه‌نما
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        پیشنهاد را بر اساس «مسئلهٔ کاربر» بنویسید، نه فقط راه‌حل. پیشنهادهایی که با هدف سبک‌ماندن برنامه و کار آفلاین سازگار باشند در اولویت هستند.
+  - type: textarea
+    id: problem
+    attributes:
+      label: مسئله
+      description: چه کاری امروز سخت یا ناممکن است؟
+      placeholder: وقتی می‌خواهم ... مجبورم ...
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: پیشنهاد راه‌حل
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: گزینه‌های جایگزین
+  - type: dropdown
+    id: area
+    attributes:
+      label: بخش مرتبط
+      options:
+        - ویجت تقویم
+        - اوقات شرعی / شهر
+        - رادیو
+        - ظاهر و تم
+        - نصب و به‌روزرسانی
+        - سایر
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: مشارکت
+      options:
+        - label: آماده‌ام برای پیاده‌سازی این ویژگی Pull Request ارسال کنم.

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: گزارش آسیب‌پذیری امنیتی
+    url: https://quqnoos.ir
+    about: مشکلات امنیتی را عمومی منتشر نکنید؛ مسیر SECURITY.md را ببینید.
+  - name: راهنمای نصب و رفع اشکال
+    url: https://quqnoos.ir
+    about: پیش از ارسال Issue، سند docs/INSTALL-FA.md و SUPPORT.md را بررسی کنید.
+  - name: وب‌سایت رسمی
+    url: https://quqnoos.ir
+    about: دریافت نسخهٔ رسمی و اطلاعات محصول

@@ -1,0 +1,99 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to publish (for example v3.10.0)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Publish release artifacts
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Resolve version
+        id: version
+        shell: pwsh
+        run: |
+          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ inputs.tag }}" } else { "${{ github.ref_name }}" }
+          $version = $tag.TrimStart('v')
+          "tag=$tag"          >> $env:GITHUB_OUTPUT
+          "version=$version"  >> $env:GITHUB_OUTPUT
+          Write-Host "Releasing $tag (version $version)"
+
+      - name: Publish lite (framework-dependent)
+        run: >
+          dotnet publish src/GahNama.Modern -c Release -r win-x64 --self-contained false
+          -p:Version=${{ steps.version.outputs.version }}
+          -p:PublishDir="${{ github.workspace }}/artifacts/lite"
+
+      - name: Publish full (self-contained)
+        run: >
+          dotnet publish src/GahNama.Modern -c Release -r win-x64 --self-contained true
+          -p:Version=${{ steps.version.outputs.version }}
+          -p:PublishDir="${{ github.workspace }}/artifacts/full"
+
+      - name: Package portable zip
+        shell: pwsh
+        run: |
+          $version = "${{ steps.version.outputs.version }}"
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Compress-Archive -Path artifacts/lite/* -DestinationPath "dist/GahNama-Portable-$version.zip" -Force
+
+      - name: Publish installers (Inno Setup)
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          choco install innosetup --no-progress -y
+          $iscc = Get-ChildItem "C:\Program Files (x86)\Inno Setup*\ISCC.exe" | Select-Object -First 1
+          if (-not $iscc) { throw "ISCC.exe not found" }
+          $version = "${{ steps.version.outputs.version }}"
+          & $iscc.FullName "installer\GahNama.iss" `
+            /DMyAppVersion=$version `
+            /DMyAppSourceDir=..\artifacts\lite `
+            /DMyAppOutputBaseFilename=GahNama-Setup-$version `
+            /O"${{ github.workspace }}\dist"
+          & $iscc.FullName "installer\GahNama-Full.iss" `
+            /DMyAppVersion=$version `
+            /DMyAppSourceDir=..\artifacts\full `
+            /DMyAppOutputBaseFilename=GahNama-Setup-Full-$version `
+            /DMyAppSelfContained=1 `
+            /O"${{ github.workspace }}\dist"
+
+      - name: Collect and hash artifacts
+        shell: pwsh
+        run: |
+          Get-ChildItem dist -File | ForEach-Object {
+            $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash
+            "$hash  $($_.Name)" | Add-Content -Path "dist/SHA256SUMS-${{ steps.version.outputs.version }}.txt"
+          }
+          Get-Content "dist/SHA256SUMS-${{ steps.version.outputs.version }}.txt"
+
+      - name: Publish GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = "${{ steps.version.outputs.version }}"
+          $tag = "${{ steps.version.outputs.tag }}"
+          $notes = "release/$version/RELEASE-NOTES-FA.md"
+          if (-not (Test-Path $notes)) { $notes = "release/$version/RELEASE-NOTES.md" }
+          if (-not (Test-Path $notes)) { $notes = "CHANGELOG.md" }
+          $files = Get-ChildItem dist -File | ForEach-Object { $_.FullName }
+          gh release create $tag --title "گاه‌نما $version" --notes-file $notes @files

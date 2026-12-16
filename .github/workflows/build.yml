@@ -1,0 +1,44 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build (Release, win-x64)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore GahNama.sln
+
+      - name: Build
+        run: dotnet build GahNama.sln -c Release --no-restore
+
+      - name: Publish portable build (framework-dependent)
+        run: >
+          dotnet publish src/GahNama.Modern -c Release -r win-x64 --self-contained false
+          -p:PublishDir="${{ github.workspace }}/artifacts/lite"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GahNama-lite-win-x64
+          path: artifacts/lite/**
+          if-no-files-found: error
+          retention-days: 14

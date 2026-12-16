@@ -1,0 +1,96 @@
+name: گزارش باگ
+description: گزارش رفتار نادرست یا خطا در گاه‌نما
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        پیش از ارسال، آخرین نسخه را از صفحهٔ Releases دوباره آزمون کنید و بررسی کنید مشکل قبلاً گزارش نشده باشد.
+        اگر گزارش شما مرتبط با امنیت است، اینجا منتشر نکنید و مسیر فایل `SECURITY.md` را در پیش بگیرید.
+  - type: input
+    id: version
+    attributes:
+      label: نسخهٔ گاه‌نما
+      description: در تنظیمات ← دربارهٔ برنامه یا از نام فایل نصاب
+      placeholder: "3.10.0"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: نسخهٔ ویندوز
+      placeholder: "Windows 11 23H2 — 64-bit"
+    validations:
+      required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: بستهٔ نصب‌شده
+      options:
+        - نصاب کامل (Full)
+        - نصاب سبک (Lite)
+        - نسخهٔ پرتابل (Portable)
+        - بیلد محلی از سورس
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: بخش برنامه
+      multiple: true
+      options:
+        - ویجت تقویم
+        - اوقات شرعی / شهر
+        - رادیو
+        - آیکن System Tray
+        - تنظیمات و مرکز اطلاعات
+        - نصب و به‌روزرسانی
+        - سایر
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: مراحل بازتولید
+      description: گام‌به‌گام و دقیق
+      placeholder: |
+        1. ویجت تقویم را باز کنید
+        2. روی ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: رفتار انتظاری
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: رفتار واقعی
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: گزارش خطا (اختیاری)
+      description: محتوای `%LOCALAPPDATA%\GahNama\Logs\gahnama.log` یا بخش مرتبط آن
+      render: text
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: تصویر (اختیاری)
+      description: تصاویر را به همین فیلد بکشید و رها کنید
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: تأییدها
+      options:
+        - label: نسخه را از صفحهٔ Releases یا quqnoos.ir دریافت کرده‌ام.
+          required: true
+        - label: مشکل را در آخرین نسخه دوباره آزمون کرده‌ام.
+          required: true
+        - label: این گزارش اطلاعات حساس یا شخصی ندارد.
+          required: true

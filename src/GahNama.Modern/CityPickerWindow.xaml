@@ -1,0 +1,88 @@
+<Window x:Class="GahNama.Modern.CityPickerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="انتخاب شهر" Width="360" Height="350"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
+        FlowDirection="RightToLeft" WindowStartupLocation="Manual"
+        Foreground="{DynamicResource InkBrush}" Deactivated="Window_Deactivated"
+        PreviewKeyDown="Window_PreviewKeyDown">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="0" ResizeBorderThickness="0" GlassFrameThickness="0"
+                            CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+    <Window.Resources>
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="9,4"/>
+            <Setter Property="FontFamily" Value="{StaticResource Vazirmatn}"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{DynamicResource InkBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource InputBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="IsTextSearchEnabled" Value="True"/>
+            <Setter Property="MaxDropDownHeight" Value="230"/>
+        </Style>
+    </Window.Resources>
+
+    <Border Margin="8" CornerRadius="22" Background="{DynamicResource CardBrush}"
+            BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" Padding="16">
+        <Border.Effect><DropShadowEffect BlurRadius="25" ShadowDepth="4" Opacity="0.22" Color="#101828"/></Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="48"/><RowDefinition Height="42"/>
+                <RowDefinition Height="68"/><RowDefinition Height="68"/>
+                <RowDefinition Height="26"/><RowDefinition Height="42"/>
+            </Grid.RowDefinitions>
+
+            <Grid FlowDirection="LeftToRight">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="84"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Content="→  برگشت" Style="{StaticResource SecondaryButtonStyle}"
+                        Width="80" Height="34" HorizontalAlignment="Left" Click="Cancel_Click"
+                        ToolTip="بازگشت به تقویم"/>
+                <StackPanel Grid.Column="1" FlowDirection="RightToLeft" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock Text="انتخاب موقعیت" FontSize="18" FontWeight="SemiBold"/>
+                    <TextBlock Text="ابتدا استان و سپس شهر را انتخاب کنید" FontSize="9" Foreground="{DynamicResource MutedBrush}"/>
+                </StackPanel>
+            </Grid>
+
+            <Grid Grid.Row="1" Margin="0,3,0,5">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="24"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <Border Grid.Column="0" CornerRadius="10" Background="{DynamicResource SoftBrandBrush}" Padding="8,4">
+                    <TextBlock Text="۱  انتخاب استان" FontSize="9" FontWeight="SemiBold"
+                               Foreground="{DynamicResource BrandDarkBrush}" HorizontalAlignment="Center"/>
+                </Border>
+                <TextBlock Grid.Column="1" Text="←" FontFamily="Segoe UI Symbol" FontSize="13"
+                           Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <Border Grid.Column="2" CornerRadius="10" Background="{DynamicResource InputBrush}"
+                        BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" Padding="8,4">
+                    <TextBlock Text="۲  انتخاب شهر" FontSize="9" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                </Border>
+            </Grid>
+
+            <StackPanel Grid.Row="2" Margin="0,2">
+                <TextBlock Text="استان" FontSize="9.5" FontWeight="SemiBold" Margin="0,0,2,4"/>
+                <ComboBox x:Name="ProvinceComboBox" SelectionChanged="Province_SelectionChanged"
+                          ToolTip="یک استان انتخاب کنید"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="3" Margin="0,2">
+                <TextBlock Text="شهر" FontSize="9.5" FontWeight="SemiBold" Margin="0,0,2,4"/>
+                <ComboBox x:Name="CityComboBox" DisplayMemberPath="Name"
+                          SelectionChanged="City_SelectionChanged" ToolTip="شهر مورد نظر را انتخاب کنید"/>
+            </StackPanel>
+
+            <TextBlock x:Name="ResultCountText" Grid.Row="4" Foreground="{DynamicResource MutedBrush}"
+                       FontSize="9" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+
+            <Grid Grid.Row="5" Margin="0,5,0,0">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="8"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <Button x:Name="ChooseButton" Content="تأیید شهر" Style="{StaticResource PrimaryButtonStyle}"
+                        Click="Choose_Click"/>
+                <Button Grid.Column="2" Content="بازگشت" Style="{StaticResource SecondaryButtonStyle}" Click="Cancel_Click"/>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
