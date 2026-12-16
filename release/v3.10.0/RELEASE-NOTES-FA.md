@@ -20,18 +20,15 @@
 | `GahNama-Setup-Full-3.10.0.exe` | ~۵۱ مگابایت | هیچ — پیشنهادی |
 | `GahNama-Setup-3.10.0.exe` | ~۳٫۲ مگابایت | .NET Desktop Runtime 8 x64 |
 | `GahNama-Portable-3.10.0.zip` | ~۶۲۰ کیلوبایت | .NET Desktop Runtime 8 x64 |
+| `GahNama-Portable-Full-3.10.0.zip` | ~۶۲ مگابایت | هیچ — پرتابل کامل |
 
 ## بررسی یکپارچگی
+
+هش SHA-256 همهٔ فایل‌های این انتشار در `SHA256SUMS-3.10.0.txt` ضمیمه شده است. پس از دانلود، فایل هش را در همان پوشه قرار دهید و مقادیر را مقایسه کنید.
 
 ```powershell
 Get-FileHash .\GahNama-Setup-Full-3.10.0.exe -Algorithm SHA256
 ```
-
-| فایل | SHA256 |
-|:--|:--|
-| `GahNama-Setup-3.10.0.exe` | `ED1BB6C160FC27C0634D781CD133B4647C24B5B057A4A2559CC1C3E1B6E83E1F` |
-| `GahNama-Setup-Full-3.10.0.exe` | `E4E600C30C5564842663E2C62C375CD006D0B80A6AFB44C2ED2FE4852CC6EAFB` |
-| `GahNama-Portable-3.10.0.zip` | `527A0FD9269A8A43E93C7538E98D41A75FDA4951E8A99857F3D8AF53959A38E1` |
 
 ## پیش‌نیاز
 

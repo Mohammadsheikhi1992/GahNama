@@ -18,6 +18,7 @@
 | `GahNama-Setup-Full-3.10.0.exe` | ~51 MB | none — recommended |
 | `GahNama-Setup-3.10.0.exe` | ~3.2 MB | .NET Desktop Runtime 8 x64 |
 | `GahNama-Portable-3.10.0.zip` | ~620 KB | .NET Desktop Runtime 8 x64 |
+| `GahNama-Portable-Full-3.10.0.zip` | ~62 MB | none — self-contained portable |
 
 ## Requirements
 

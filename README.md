@@ -42,6 +42,7 @@
 | **GahNama-Setup-Full-3.10.0.exe** | ۵۱ مگابایت | هیچ | پیشنهادی؛ .NET Desktop Runtime 8 داخل نصب‌کننده است |
 | **GahNama-Setup-3.10.0.exe** | ۳٫۲ مگابایت | .NET Desktop Runtime 8 x64 | نسخهٔ سبک برای سیستم‌هایی که Runtime دارند |
 | **GahNama-Portable-3.10.0.zip** | ۶۲۰ کیلوبایت | .NET Desktop Runtime 8 x64 | پرتابل؛ ابتدا کامل استخراج کنید و سپس `GahNama.exe` را اجرا کنید |
+| **GahNama-Portable-Full-3.10.0.zip** | ۶۲ مگابایت | هیچ | پرتابل کامل؛ .NET Desktop Runtime داخل بسته است؛ ابتدا کامل استخراج کنید |
 
 **بررسی یکپارچگی:** مقدار `SHA256` فایل‌های رسمی نسخهٔ ۳.۱۰.۰ در [`release/v3.10.0/SHA256SUMS-3.10.0.txt`](release/v3.10.0/SHA256SUMS-3.10.0.txt) منتشر شده است.
 

@@ -41,6 +41,7 @@ Latest release: **[Releases](../../releases/latest)**
 | `GahNama-Setup-Full-3.10.0.exe` | ~51 MB | none — recommended, bundles the .NET Desktop Runtime |
 | `GahNama-Setup-3.10.0.exe` | ~3.2 MB | .NET Desktop Runtime 8 x64 |
 | `GahNama-Portable-3.10.0.zip` | ~620 KB | .NET Desktop Runtime 8 x64, extract before running |
+| `GahNama-Portable-Full-3.10.0.zip` | ~62 MB | none — self-contained portable, extract before running |
 
 Checksums for v3.10.0: [`release/v3.10.0/SHA256SUMS-3.10.0.txt`](release/v3.10.0/SHA256SUMS-3.10.0.txt)
 

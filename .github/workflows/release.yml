@@ -55,6 +55,7 @@ jobs:
           $version = "${{ steps.version.outputs.version }}"
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           Compress-Archive -Path artifacts/lite/* -DestinationPath "dist/GahNama-Portable-$version.zip" -Force
+          Compress-Archive -Path artifacts/full/* -DestinationPath "dist/GahNama-Portable-Full-$version.zip" -Force
 
       - name: Publish installers (Inno Setup)
         shell: pwsh
